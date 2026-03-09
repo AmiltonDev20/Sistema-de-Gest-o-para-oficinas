@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OficinaPRO — Sistema de Gestão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</head>
+<body>
+<!--SIDEBAR-->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <!-- Wrench icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">Oficina<span>PRO</span></div>
+        <div class="logo-sub">Sistema de Gestão</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-new-budget" id="btnNewBudget">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Novo Orçamento
+  </button>
+
+  <div class="sidebar-search">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar cliente ou placa…" autocomplete="off" />
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">Menu</div>
+
+    <button class="nav-link active" data-page="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Painel
+    </button>
+
+    <button class="nav-link" data-page="reports">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Relatórios
+    </button>
+
+    <button class="nav-link" data-page="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Configurações
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="workshop-card">
+      <div class="workshop-avatar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div>
+        <div class="workshop-name" id="workshopNameDisplay">Minha Oficina</div>
+        <div class="workshop-role">Gestor</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT-->
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-title" id="topbarTitle">Painel de Orçamentos</div>
+    <div class="topbar-meta">
+      <div class="topbar-date" id="currentDate"></div>
+      <div class="status-dot" title="Sistema Online"></div>
+    </div>
+  </header>
+
+  <!-- ---- DASHBOARD PAGE ---- -->
+  <section class="page active" id="page-dashboard">
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card orange">
+        <div class="stat-label">Total de Orçamentos</div>
+        <div class="stat-value" id="stat-total">0</div>
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Faturamento Total</div>
+        <div class="stat-value" id="stat-revenue">R$0</div>
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">Ticket Médio</div>
+        <div class="stat-value" id="stat-ticket">R$0</div>
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-9 9H9v-2H7v2H5v-2H3v-2h2V9H3V7h2v2h2V7h2v2h2V7h2v2h2V7h2v2h2V9h-2v2h2v2h-2v2h-2z"/></svg>
+      </div>
+      <div class="stat-card yellow">
+        <div class="stat-label">Pendentes</div>
+        <div class="stat-value" id="stat-pending">0</div>
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">Orçamentos</div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">Todos</button>
+        <button class="filter-tab" data-filter="Pendente">Pendentes</button>
+        <button class="filter-tab" data-filter="Aprovado">Aprovados</button>
+        <button class="filter-tab" data-filter="Finalizado">Finalizados</button>
+      </div>
+    </div>
+
+    <div class="budgets-grid" id="budgetsGrid">
+      <!-- Cards rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ---- REPORTS PAGE ---- -->
+  <section class="page" id="page-reports">
+    <div class="reports-grid">
+      <div class="report-card">
+        <div class="report-card-label">🚗 Veículos Atendidos</div>
+        <div class="report-card-value" id="rep-vehicles">0</div>
+        <div class="report-card-sub">orçamentos únicos registrados</div>
+      </div>
+      <div class="report-card">
+        <div class="report-card-label">💰 Faturamento Total</div>
+        <div class="report-card-value" id="rep-revenue">R$ 0,00</div>
+        <div class="report-card-sub">soma de orçamentos finalizados e aprovados</div>
+      </div>
+      <div class="report-card">
+        <div class="report-card-label">📊 Ticket Médio</div>
+        <div class="report-card-value" id="rep-ticket">R$ 0,00</div>
+        <div class="report-card-sub">faturamento ÷ nº de orçamentos</div>
+      </div>
+    </div>
+
+    <div class="report-status-breakdown">
+      <div class="report-status-title">Distribuição por Status</div>
+      <div id="statusBreakdown">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ---- SETTINGS PAGE ---- -->
+  <section class="page" id="page-settings">
+    <div class="settings-section">
+      <div class="settings-title">Dados da Oficina</div>
+      <div class="settings-form" id="settingsForm">
+        <div class="form-group">
+          <label class="form-label">Nome da Oficina</label>
+          <input type="text" class="form-input" id="sName" placeholder="Ex: Oficina do João" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">CNPJ / CPF</label>
+          <input type="text" class="form-input" id="sCnpj" placeholder="00.000.000/0001-00" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefone</label>
+          <input type="text" class="form-input" id="sPhone" placeholder="(11) 99999-9999" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input type="email" class="form-input" id="sEmail" placeholder="contato@oficina.com" />
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Endereço</label>
+          <input type="text" class="form-input" id="sAddress" placeholder="Rua, número, bairro, cidade" />
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Observações padrão no PDF</label>
+          <textarea class="form-textarea" id="sNotes" placeholder="Ex: Garantia de 90 dias em peças e serviços. Veículo entregue somente mediante pagamento."></textarea>
+        </div>
+      </div>
+      <button class="btn-save" id="btnSaveSettings">Salvar Configurações</button>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL — Novo/Editar Orçamento-->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Novo Orçamento</div>
+      <button class="modal-close" id="modalClose" aria-label="Fechar modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <input type="hidden" id="editingId" />
+
+      <!-- Cliente -->
+      <div class="modal-section-title">Dados do Cliente</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nome Completo *</label>
+          <input type="text" class="form-input" id="clientName" placeholder="Nome do cliente" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">CPF / CNPJ</label>
+          <input type="text" class="form-input" id="clientCpf" placeholder="000.000.000-00" maxlength="18" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Telefone</label>
+          <input type="text" class="form-input" id="clientPhone" placeholder="(11) 99999-9999" maxlength="15" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input type="email" class="form-input" id="clientEmail" placeholder="cliente@email.com" />
+        </div>
+      </div>
+
+      <!-- Veículo -->
+      <div class="modal-section-title">Dados do Veículo</div>
+      <div class="form-row three">
+        <div class="form-group">
+          <label class="form-label">Placa *</label>
+          <input type="text" class="form-input" id="vehiclePlate" placeholder="ABC-1234" maxlength="8" style="text-transform:uppercase; font-family:var(--font-mono);" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Modelo</label>
+          <input type="text" class="form-input" id="vehicleModel" placeholder="Ex: Civic EXL" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ano</label>
+          <input type="text" class="form-input" id="vehicleYear" placeholder="2023" maxlength="4" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Marca</label>
+          <input type="text" class="form-input" id="vehicleBrand" placeholder="Honda" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">KM Atual</label>
+          <input type="text" class="form-input" id="vehicleKm" placeholder="45.000" />
+        </div>
+      </div>
+
+      <!-- Serviços -->
+      <div class="modal-section-title">Peças e Serviços</div>
+      <div class="items-header">
+        <span class="items-col-label">Descrição</span>
+        <span class="items-col-label">Qtd</span>
+        <span class="items-col-label">Valor Unit.</span>
+        <span></span>
+      </div>
+      <div id="itemsList"></div>
+      <button class="btn-add-item" id="btnAddItem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Adicionar Peça / Serviço
+      </button>
+
+      <div class="total-display">
+        <span class="total-label">Total do Orçamento</span>
+        <span class="total-value" id="totalDisplay">R$ 0,00</span>
+      </div>
+
+      <!-- Status -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="budgetStatus">
+            <option value="Pendente">Pendente</option>
+            <option value="Aprovado">Aprovado</option>
+            <option value="Finalizado">Finalizado</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Observações</label>
+          <input type="text" class="form-input" id="budgetNotes" placeholder="Observações adicionais…" />
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" id="modalCancelBtn">Cancelar</button>
+      <button class="btn-submit" id="btnSubmitBudget">Salvar Orçamento</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm delete dialog -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-dialog">
+    <div class="confirm-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+    </div>
+    <div class="confirm-title">Excluir Orçamento</div>
+    <div class="confirm-message">Tem certeza que deseja excluir este orçamento? Esta ação não pode ser desfeita.</div>
+    <div class="confirm-actions">
+      <button class="btn-confirm-cancel" id="confirmCancel">Cancelar</button>
+      <button class="btn-confirm-delete" id="confirmDelete">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<!-- Hidden PDF template -->
+<div id="pdfTemplate"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
